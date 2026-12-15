@@ -6,10 +6,10 @@ route:
   group_wait: 10s
   group_interval: 5m
   repeat_interval: 3h
-  receiver: 'platform-notifications'
+  receiver: 'default'
 
+# No notification channel is configured yet, alerts are visible in the Alertmanager UI
+# (http://localhost:9093). To get real notifications add e.g. slack_configs / webhook_configs
+# here with a URL stored as a secret.
 receivers:
-  - name: 'platform-notifications'
-    webhook_configs:
-      - url: 'http://localhost:5001/'
-        send_resolved: true
+  - name: 'default'

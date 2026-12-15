@@ -13,5 +13,7 @@ for ep in "${endpoints[@]}"; do
     echo "[PASS] $ep (Status: 200)"
   else
     echo "[FAIL] $ep (Status: $status)"
+    failed=1
   fi
 done
+exit ${failed:-0}

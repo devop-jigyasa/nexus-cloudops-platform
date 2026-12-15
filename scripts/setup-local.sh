@@ -6,7 +6,7 @@ echo " Cost: $0.00 (LocalStack + Docker + K8s) "
 echo "========================================="
 
 echo "[1/3] Starting Docker Compose Services..."
-docker-compose up -d --build
+docker compose up -d --build
 
 echo "[2/3] Checking application health..."
 sleep 5

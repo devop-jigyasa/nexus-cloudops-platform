@@ -27,10 +27,10 @@ docker-build:
 	docker build -t nexus-cloudops:latest ./app
 
 local-up:
-	docker-compose up -d --build
+	docker compose up -d --build
 
 local-down:
-	docker-compose down -v
+	docker compose down -v
 
 tf-init:
 	cd terraform/environments/local && terraform init
@@ -39,9 +39,19 @@ tf-plan:
 	cd terraform/environments/local && terraform plan
 
 k8s-apply:
-	kubectl apply -f k8s/
+	kubectl apply -f k8s/ && kubectl -n nexus-cloudops rollout status deploy/nexus-app
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 	find . -type f -name "*.pyc" -delete
 	rm -rf .pytest_cache .coverage htmlcov
+
+.PHONY: tf-fmt k8s-kind
+tf-fmt:
+	terraform fmt -recursive terraform/
+
+k8s-kind:
+	kind create cluster --name nexus || true
+	docker build -t nexus-cloudops:local ./app
+	kind load docker-image nexus-cloudops:local --name nexus
+	helm upgrade --install nexus charts/nexus-platform --set image.repository=nexus-cloudops --set image.tag=local --set image.pullPolicy=Never

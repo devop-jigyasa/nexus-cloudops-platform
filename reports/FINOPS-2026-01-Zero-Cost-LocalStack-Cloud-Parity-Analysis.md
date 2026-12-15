@@ -1,4 +1,4 @@
-# 💰 FinOps Cloud Economics & Zero-Cost Architecture Analysis
+# FinOps Estimate: AWS Sandbox vs LocalStack
 
 | Assessment Metadata | Specification |
 | :--- | :--- |
@@ -6,10 +6,10 @@
 | **Target Platform** | `nexus-cloudops-platform` |
 | **Financial Scope** | Cloud Cost Modeling, Sandbox Economics & Dual-Target Parity |
 | **Benchmarked Provider** | Amazon Web Services (AWS us-east-1) vs. LocalStack Community |
-| **Target Workload** | Microservice Infrastructure (VPC, EKS Nodes, S3, DynamoDB, ALB) |
+| **Target Workload** | Hypothetical sandbox: EKS + 2 nodes + NAT + ALB + S3/DynamoDB (note: this repo's Terraform currently provisions only VPC, security groups, S3 and IAM) |
 | **Calculated Monthly Savings** | **$193.74 / Month per Platform Engineer** |
 | **Annualized Cost Reduction** | **$2,324.88 / Year per Engineer (100% Cloud Elimination)** |
-| **Status** | **APPROVED — ARCHITECTURAL FINOPS CERTIFICATION** |
+| **Status** | **Estimate based on public AWS list prices; verify with the AWS Pricing Calculator** |
 
 ---
 
@@ -18,7 +18,7 @@
 In enterprise DevOps environments, providing developers and platform engineers with individual cloud sandbox environments is one of the largest sources of cloud waste (estimated at 30–35% of total cloud expenditure). Engineers frequently provision full AWS VPCs, EKS clusters, NAT gateways, and databases simply to test Terraform modules or validate container configurations, leaving resources running idle overnight.
 
 The **Nexus CloudOps Platform** addresses this challenge through **Dual-Target Environment Parity**:
-* **100% Functional Equivalence:** Authors identical Terraform HCL modules for S3 buckets, DynamoDB lock tables, IAM roles, and VPC networks that execute seamlessly against both **LocalStack** locally and **AWS EKS** in production.
+* **Functional approximation (LocalStack community supports only part of the AWS API):** Shared Terraform modules for S3, IAM, security groups and VPC are applied to either **LocalStack** (local) or **AWS** (aws environment).
 * **Absolute Zero Dollar Spend:** Complete developer testing is achieved locally on standard laptop hardware with zero cloud API charges, zero control plane fees, and zero data transfer costs.
 
 ---
@@ -68,8 +68,8 @@ Beyond direct cloud bill elimination, the platform delivers measurable developer
 * **Traditional AWS Sandbox:** **~35 to 45 minutes**  
   *(Waiting for AWS EKS control plane creation, VPC route table propagation, and node group bootstrapping).*
 * **Nexus CloudOps LocalStack Stack:** **~1.5 minutes**  
-  *(Running `docker compose up -d` brings up FastAPI, Redis, and LocalStack with pre-configured S3 buckets and DynamoDB tables instantly).*
-* **Velocity Improvement:** **~25x faster onboarding.**
+  *(Running `docker compose up -d` brings up the app, Redis, LocalStack, Prometheus, Alertmanager and Grafana; the numbers above are rough estimates, not measurements).*
+* **Velocity Improvement:** large (estimate only).
 
 ### 4.2 Protection Against Cloud "Bill Shock"
 A major risk in junior or sandbox cloud accounts is **orphaned resources** — resources created during testing that are forgotten and continue billing indefinitely.
@@ -94,7 +94,7 @@ The platform achieves parity through clean provider decoupling without modifying
        terraform/environments/local            terraform/environments/aws
        • Provider: LocalStack                  • Provider: AWS Official
        • Endpoint: http://localhost:4566       • Endpoint: AWS Cloud API
-       • Backend: S3 Mock + DynamoDB Mock      • Backend: Production S3 + DynamoDB
+       • Backend: local state                 • Backend: local state (remote S3 backend documented, not enabled)
 ```
 
 ### Verified LocalStack Resource Provisioning:
@@ -115,4 +115,4 @@ $ awslocal dynamodb list-tables
 
 ## 6. FinOps Audit Conclusion
 
-The **Nexus CloudOps Platform** demonstrates that high-fidelity cloud platform engineering does not require high cloud bills. By implementing dual-target Terraform Infrastructure as Code and LocalStack emulation, the project achieves **100% architectural parity with production AWS EKS while operating at exactly $0.00 cloud cost**, saving **~$2,324 annually per developer**.
+The **Nexus CloudOps Platform** demonstrates that high-fidelity cloud platform engineering does not require high cloud bills. By implementing dual-target Terraform Infrastructure as Code and LocalStack emulation, the project achieves **a close approximation of the AWS resources it provisions (VPC, S3, IAM) at $0.00 cloud cost; EKS, ALB and NAT are not modelled by the Terraform in this repo**, saving **~$2,324 annually per developer**.

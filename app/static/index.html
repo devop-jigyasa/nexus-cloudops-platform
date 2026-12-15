@@ -274,23 +274,23 @@
                 <div class="tab-content" id="tab-reports">
                     <div class="reports-grid">
                         <div class="card glass-card report-card">
-                            <div class="report-badge badge-green">PASSED // 0 CVEs</div>
-                            <h4 class="report-title">SEC-2026-01: DevSecOps Security Audit</h4>
-                            <p class="report-desc">Aqua Security Trivy v0.50+ filesystem scan, non-root UID 10001 container sandboxing, Trufflehog secret verification, and CIS AWS Benchmark compliance.</p>
-                            <a href="https://github.com/devop-jigyasa/nexus-cloudops-platform/blob/main/reports/SEC-2026-01-Trivy-DevSecOps-Vulnerability-Audit.md" target="_blank" class="report-btn">Read Certified Audit ↗</a>
+                            <div class="report-badge badge-green">SELF-ASSESSMENT</div>
+                            <h4 class="report-title">SEC-2026-01: Security Posture &amp; Known Gaps</h4>
+                            <p class="report-desc">Implemented controls (non-root container, hardened pod security context, NetworkPolicy, Trivy gates in CI) and an honest list of what is still missing.</p>
+                            <a href="https://github.com/devop-jigyasa/nexus-cloudops-platform/blob/main/reports/SEC-2026-01-Trivy-DevSecOps-Vulnerability-Audit.md" target="_blank" class="report-btn">Read Security Posture ↗</a>
                         </div>
 
                         <div class="card glass-card report-card">
-                            <div class="report-badge badge-cyan">VERIFIED // 2,482 RPS</div>
-                            <h4 class="report-title">PERF-2026-01: Kubernetes HPA Benchmark</h4>
-                            <p class="report-desc">500,000 synthetic requests load test. Validates Redis sub-ms retrieval (p50: 0.82ms), HPA pod scaling (2 to 10 pods on CPU > 70%), and zero-downtime rolling updates.</p>
-                            <a href="https://github.com/devop-jigyasa/nexus-cloudops-platform/blob/main/reports/PERF-2026-01-Kubernetes-HPA-Load-Benchmark.md" target="_blank" class="report-btn">Read Load Benchmark ↗</a>
+                            <div class="report-badge badge-cyan">TEMPLATE // RESULTS PENDING</div>
+                            <h4 class="report-title">PERF-2026-01: Load Test Plan</h4>
+                            <p class="report-desc">k6 script and procedure for load-testing the API and observing HPA scaling (2 to 10 pods). Results are recorded only once measured.</p>
+                            <a href="https://github.com/devop-jigyasa/nexus-cloudops-platform/blob/main/reports/PERF-2026-01-Kubernetes-HPA-Load-Benchmark.md" target="_blank" class="report-btn">Read Load Test Plan ↗</a>
                         </div>
 
                         <div class="card glass-card report-card">
-                            <div class="report-badge badge-purple">ACCREDITED // $0.00 SPEND</div>
-                            <h4 class="report-title">FINOPS-2026-01: Cloud Parity Analysis</h4>
-                            <p class="report-desc">Financial audit comparing dedicated AWS developer sandboxes ($193.74/mo) against LocalStack dual-target parity ($0.00/mo), proving $2,324.88 annual savings per dev.</p>
+                            <div class="report-badge badge-purple">ESTIMATE // $0.00 SPEND</div>
+                            <h4 class="report-title">FINOPS-2026-01: Cost Estimate</h4>
+                            <p class="report-desc">Estimate comparing a dedicated AWS developer sandbox (about $193.74/mo at list prices) with running the same IaC on LocalStack ($0.00/mo).</p>
                             <a href="https://github.com/devop-jigyasa/nexus-cloudops-platform/blob/main/reports/FINOPS-2026-01-Zero-Cost-LocalStack-Cloud-Parity-Analysis.md" target="_blank" class="report-btn">Read FinOps Analysis ↗</a>
                         </div>
                     </div>
