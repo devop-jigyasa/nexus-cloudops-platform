@@ -1,0 +1,30 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nexus-app-pdb
+  namespace: nexus-cloudops
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: nexus-app
+---
+# Only the app pods may talk to Redis.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-allow-app-only
+  namespace: nexus-cloudops
+spec:
+  podSelector:
+    matchLabels:
+      app: nexus-redis
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: nexus-app
+      ports:
+        - protocol: TCP
+          port: 6379

@@ -6,7 +6,7 @@ metadata:
 data:
   APP_NAME: "nexus-cloudops-service"
   ENVIRONMENT: "k8s-cluster"
+  CORS_ORIGINS: "https://nexus-cloudops-platform-app.vercel.app"
   LOG_LEVEL: "INFO"
-  PORT: "8000"
   REDIS_HOST: "nexus-redis-service"
   REDIS_PORT: "6379"

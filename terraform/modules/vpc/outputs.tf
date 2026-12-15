@@ -17,3 +17,8 @@ output "igw_id" {
   description = "Internet Gateway ID"
   value       = aws_internet_gateway.igw.id
 }
+
+output "vpc_cidr" {
+  description = "CIDR block of the VPC"
+  value       = aws_vpc.main.cidr_block
+}

@@ -6,7 +6,7 @@ Write-Host "=========================================" -ForegroundColor Cyan
 
 # 1. Start Docker Compose Stack
 Write-Host "`n[1/3] Spinning up App, Redis & LocalStack..." -ForegroundColor Yellow
-docker-compose up -d --build
+docker compose up -d --build
 
 # 2. Verify Endpoints
 Write-Host "`n[2/3] Verifying endpoints..." -ForegroundColor Yellow

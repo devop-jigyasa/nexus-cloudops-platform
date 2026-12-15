@@ -25,6 +25,7 @@ spec:
         prometheus.io/port: "8000"
         prometheus.io/path: "/metrics"
     spec:
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -32,7 +33,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: nexus-app
-          image: ghcr.io/nexus-cloudops/nexus-app:v1.0.0
+          image: ghcr.io/devop-jigyasa/nexus-cloudops-platform:v1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -42,6 +43,13 @@ spec:
                 name: nexus-app-config
             - secretRef:
                 name: nexus-app-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           resources:
             requests:
               cpu: 100m

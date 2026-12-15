@@ -27,9 +27,9 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name        = "nexus-${var.environment}-public-${var.availability_zones[count.index]}"
-    Environment = var.environment
-    Type        = "public"
+    Name                     = "nexus-${var.environment}-public-${var.availability_zones[count.index]}"
+    Environment              = var.environment
+    Type                     = "public"
     "kubernetes.io/role/elb" = "1"
   }
 }
@@ -41,9 +41,9 @@ resource "aws_subnet" "private" {
   availability_zone = var.availability_zones[count.index]
 
   tags = {
-    Name        = "nexus-${var.environment}-private-${var.availability_zones[count.index]}"
-    Environment = var.environment
-    Type        = "private"
+    Name                              = "nexus-${var.environment}-private-${var.availability_zones[count.index]}"
+    Environment                       = var.environment
+    Type                              = "private"
     "kubernetes.io/role/internal-elb" = "1"
   }
 }
@@ -66,4 +66,21 @@ resource "aws_route_table_association" "public" {
   count          = length(aws_subnet.public)
   subnet_id      = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
+}
+
+# Private subnets have no route to the internet (no NAT gateway on purpose: ~$34/month each).
+# Add an aws_nat_gateway + 0.0.0.0/0 route here if workloads in them need outbound access.
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name        = "nexus-${var.environment}-private-rt"
+    Environment = var.environment
+  }
+}
+
+resource "aws_route_table_association" "private" {
+  count          = length(aws_subnet.private)
+  subnet_id      = aws_subnet.private[count.index].id
+  route_table_id = aws_route_table.private.id
 }

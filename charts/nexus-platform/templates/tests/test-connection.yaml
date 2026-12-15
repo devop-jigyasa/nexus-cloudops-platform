@@ -9,7 +9,7 @@ metadata:
 spec:
   containers:
     - name: wget
-      image: busybox
+      image: busybox:1.36
       command: ['wget']
       args: ['{{ include "nexus-platform.fullname" . }}:{{ .Values.service.port }}/healthz']
   restartPolicy: Never

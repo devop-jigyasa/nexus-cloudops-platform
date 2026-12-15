@@ -5,8 +5,9 @@ metadata:
   labels:
     {{- include "nexus-platform.labels" . | nindent 4 }}
 data:
-  APP_NAME: {{ include "nexus-platform.fullname" . }}
+  APP_NAME: {{ include "nexus-platform.fullname" . | quote }}
   ENVIRONMENT: {{ .Values.env.ENVIRONMENT | quote }}
   LOG_LEVEL: {{ .Values.env.LOG_LEVEL | quote }}
-  REDIS_HOST: {{ .Values.env.REDIS_HOST | quote }}
-  REDIS_PORT: {{ .Values.env.REDIS_PORT | quote }}
+  CORS_ORIGINS: {{ .Values.env.CORS_ORIGINS | quote }}
+  REDIS_HOST: {{ include "nexus-platform.redisHost" . | quote }}
+  REDIS_PORT: {{ .Values.redis.port | quote }}

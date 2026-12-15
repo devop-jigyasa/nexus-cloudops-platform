@@ -1,7 +1,7 @@
 replicaCount: 3
 
 image:
-  repository: ghcr.io/nexus-cloudops/nexus-app
+  repository: ghcr.io/devop-jigyasa/nexus-cloudops-platform
   pullPolicy: IfNotPresent
   tag: "v1.0.0"
 
@@ -14,7 +14,7 @@ ingress:
   enabled: true
   className: "nginx"
   annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
   hosts:
     - host: nexus.local
       paths:
@@ -39,5 +39,26 @@ autoscaling:
 env:
   ENVIRONMENT: "helm-production"
   LOG_LEVEL: "INFO"
-  REDIS_HOST: "nexus-redis-service"
-  REDIS_PORT: "6379"
+  CORS_ORIGINS: "https://nexus-cloudops-platform-app.vercel.app"
+
+# Secrets: placeholders only. Override at install time (--set-string / values file that is
+# NOT committed) or point to a Secret you manage yourself with existingSecret.
+secrets:
+  existingSecret: ""
+  redisPassword: "CHANGE_ME_LOCAL_ONLY"
+  apiKey: "CHANGE_ME_LOCAL_ONLY"
+
+# Bundled single-pod Redis (cache only, no persistence). Disable and set externalHost to use
+# a managed service such as ElastiCache.
+redis:
+  enabled: true
+  image: redis:7.2-alpine
+  externalHost: ""
+  port: 6379
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi

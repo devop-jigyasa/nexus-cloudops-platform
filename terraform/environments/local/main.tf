@@ -36,6 +36,7 @@ module "security" {
   source      = "../../modules/security"
   environment = var.environment
   vpc_id      = module.vpc.vpc_id
+  vpc_cidr    = module.vpc.vpc_cidr
 }
 
 module "s3" {
